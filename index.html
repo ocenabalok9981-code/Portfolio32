@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দ্বৈত শাসন (Diarchy) - ইতিহাসের ব্যর্থ শাসনব্যবস্থা</title>
+    <style>
+        :root {
+            --bg: #0f0e17;
+            --card-bg: #1a1932;
+            --accent1: #ff6b6b;
+            --accent2: #4ecdc4;
+            --accent3: #ffe66d;
+            --gold: #f9c74f;
+            --text: #e8e8f0;
+            --text2: #b0b0c8;
+            --border: #2e2d4a;
+            --shadow-glow: 0 0 40px rgba(255, 107, 107, 0.25);
+            --shadow-glow2: 0 0 40px rgba(78, 205, 196, 0.2);
+            --card-radius: 24px;
+            --transition: 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Bengali', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-image:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 107, 107, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 60%, rgba(78, 205, 196, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(249, 199, 79, 0.04) 0%, transparent 50%);
+        }
+
+        /* ============ FLOATING PARTICLES ============ */
+        .particles-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0.5;
+            will-change: transform;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* ============ MAIN WRAPPER ============ */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 24px 60px;
+        }
+
+        /* ============ TOP NAV BAR ============ */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 16px 10px;
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            background: rgba(15, 14, 23, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        .top-nav a {
+            text-decoration: none;
+            color: var(--text2);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+            position: relative;
+        }
+        .top-nav a:hover,
+        .top-nav a:focus {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 18px rgba(255, 107, 107, 0.3);
+        }
+        .nav-cartoon-icon {
+            display: inline-block;
+            font-size: 1.3rem;
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: bounceIcon 1.8s ease-in-out infinite;
+        }
+        @keyframes bounceIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            text-align: center;
+            padding: 50px 20px 40px;
+            position: relative;
+            border-radius: 36px;
+            background: linear-gradient(160deg, #1a1932 0%, #1f1e3d 40%, #1a1932 100%);
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-glow);
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent1);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            animation: pulseBadge 2s ease-in-out infinite;
+        }
+        @keyframes pulseBadge {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 18px rgba(255, 107, 107, 0);
+            }
+        }
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffe66d, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text2);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .hero-cartoon-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        /* Cartoon characters */
+        .cartoon-char {
+            width: 100px;
+            height: 120px;
+            position: relative;
+            animation: floatChar 4s ease-in-out infinite;
+        }
+        .cartoon-char:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .cartoon-char:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes floatChar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+        .cartoon-head {
+            width: 60px;
+            height: 60px;
+            background: #ffe0b2;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            border: 3px solid #5d4037;
+            box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08);
+        }
+        .cartoon-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding-top: 16px;
+        }
+        .cartoon-eye {
+            width: 10px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            animation: blinkEye 3s infinite;
+        }
+        @keyframes blinkEye {
+            0%,
+            90%,
+            100% {
+                transform: scaleY(1);
+            }
+            95% {
+                transform: scaleY(0.1);
+            }
+        }
+        .cartoon-mouth {
+            width: 18px;
+            height: 8px;
+            background: #e57373;
+            border-radius: 0 0 10px 10px;
+            margin: 5px auto 0;
+        }
+        .cartoon-body {
+            width: 40px;
+            height: 50px;
+            border-radius: 14px;
+            margin: 0 auto;
+            border: 3px solid #5d4037;
+        }
+        .body-red {
+            background: #ef5350;
+        }
+        .body-blue {
+            background: #42a5f5;
+        }
+        .body-green {
+            background: #66bb6a;
+        }
+        .cartoon-label {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+
+        /* ============ SECTION TITLES ============ */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 40px 0 24px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--accent1);
+            border-radius: 4px;
+        }
+        .section-wrapper {
+            text-align: center;
+        }
+
+        /* ============ CARDS ============ */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 20px 0 40px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 28px 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+        .card:hover {
+            transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: var(--shadow-glow2), 0 16px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent2);
+        }
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            border-radius: 4px 0 0 4px;
+        }
+        .accent-red {
+            background: var(--accent1);
+        }
+        .accent-teal {
+            background: var(--accent2);
+        }
+        .accent-gold {
+            background: var(--gold);
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card .year-badge {
+            display: inline-block;
+            background: var(--accent1);
+            color: #fff;
+            padding: 3px 12px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .card .year-badge.teal {
+            background: var(--accent2);
+            color: #000;
+        }
+        .card p,
+        .card li {
+            color: var(--text2);
+            font-size: 0.95rem;
+            margin: 6px 0;
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .card ul li::before {
+            content: '✦ ';
+            color: var(--accent3);
+        }
+
+        /* ============ 3D FLIP CARD (Memory Trick) ============ */
+        .flip-card-container {
+            perspective: 1200px;
+            max-width: 600px;
+            margin: 30px auto;
+            height: 280px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--card-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+        .flip-front {
+            background: linear-gradient(135deg, #1f1e3d, #2a2950);
+            box-shadow: var(--shadow-glow);
+        }
+        .flip-back {
+            background: linear-gradient(135deg, #2a1a1a, #3d1f1f);
+            transform: rotateY(180deg);
+            box-shadow: var(--shadow-glow);
+        }
+        .flip-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: bounceIcon 2s ease-in-out infinite;
+        }
+        .flip-hint {
+            font-size: 0.8rem;
+            color: var(--text2);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ============ TABLE ============ */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            text-align: left;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        thead th {
+            background: #2a2950;
+            color: #fff;
+            padding: 16px 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        tbody td {
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            color: var(--text2);
+        }
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.025);
+            transition: 0.3s;
+        }
+        .highlight-cell {
+            color: var(--accent3) !important;
+            font-weight: 700;
+        }
+
+        /* ============ MEMORY BOX ============ */
+        .memory-box {
+            background: linear-gradient(135deg, #1a1a2e, #252545);
+            border: 2px dashed var(--accent3);
+            border-radius: 20px;
+            padding: 28px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+        .memory-box h4 {
+            font-size: 1.3rem;
+            color: var(--accent3);
+            margin-bottom: 10px;
+        }
+        .memory-box .emoji-big {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .memory-phrase {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.05);
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 30px;
+            margin: 8px 0;
+        }
+
+        /* ============ TIMELINE ============ */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--border);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent1);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 16px var(--accent1);
+        }
+        .timeline-dot.teal-dot {
+            background: var(--accent2);
+            box-shadow: 0 0 16px var(--accent2);
+        }
+        .timeline-content {
+            width: 42%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+        .timeline-content:hover {
+            box-shadow: 0 0 24px rgba(255, 107, 107, 0.2);
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-dot {
+                left: 20px;
+            }
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 50px;
+            }
+            .timeline-content {
+                width: 100%;
+            }
+            .flip-card-container {
+                height: 340px;
+            }
+        }
+
+        /* ============ QUIZ / FLASHCARD STRIP ============ */
+        .quiz-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .quiz-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 14px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            user-select: none;
+            text-align: center;
+            min-width: 140px;
+        }
+        .quiz-chip:hover {
+            background: #2a2950;
+            border-color: var(--accent2);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.25);
+        }
+        .quiz-chip.revealed {
+            background: #2a1a2e;
+            border-color: var(--accent1);
+            color: #fff;
+            animation: popReveal 0.5s ease;
+        }
+        @keyframes popReveal {
+            0% {
+                transform: scale(0.9);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* ============ FOOTER ============ */
+        .site-footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text2);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+            letter-spacing: 0.5px;
+        }
+        .site-footer span {
+            color: var(--accent3);
+        }
+
+        /* GLOW TEXT */
+        .glow-text {
+            text-shadow: 0 0 18px rgba(255, 107, 107, 0.6);
+            color: #fff;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 6px;
+        }
+
+        /* PULSE BUTTON */
+        .btn-pulse {
+            display: inline-block;
+            background: var(--accent1);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: pulseBtn 2s infinite;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-pulse:hover {
+            background: #ff5252;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+        }
+        @keyframes pulseBtn {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 22px rgba(255, 107, 107, 0);
+            }
+        }
+
+        /* 2D Cartoon scene */
+        .cartoon-scene {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .cartoon-building {
+            width: 80px;
+            height: 100px;
+            background: #5c6bc0;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            border: 3px solid #3949ab;
+        }
+        .cartoon-building::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -10px;
+            width: 100px;
+            height: 20px;
+            background: #8d6e63;
+            border-radius: 4px;
+            border: 2px solid #5d4037;
+        }
+        .cartoon-building .window {
+            width: 14px;
+            height: 14px;
+            background: #fff9c4;
+            border-radius: 2px;
+            position: absolute;
+            border: 2px solid #3949ab;
+        }
+        .cartoon-tree {
+            width: 30px;
+            height: 60px;
+            background: #66bb6a;
+            border-radius: 50% 50% 10% 10%;
+            position: relative;
+            border: 3px solid #388e3c;
+        }
+        .cartoon-tree::after {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 24px;
+            background: #795548;
+            border-radius: 2px;
+            border: 2px solid #5d4037;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Particles -->
+    <div class="particles-wrapper" id="particlesWrapper"></div>
+
+    <!-- ==================== MAIN WRAPPER ==================== -->
+    <div class="main-wrapper">
+
+        <!-- Sticky Nav -->
+        <nav class="top-nav" role="navigation" aria-label="Main navigation">
+            <a href="#hero"><span class="nav-cartoon-icon">🏠</span> শুরু</a>
+            <a href="#clive"><span class="nav-cartoon-icon">🎩</span> ক্লাইভ ১৭৬৫</a>
+            <a href="#montagu"><span class="nav-cartoon-icon">📜</span> ১৯১৯ আইন</a>
+            <a href="#comparison"><span class="nav-cartoon-icon">⚖️</span> তুলনা</a>
+            <a href="#memory"><span class="nav-cartoon-icon">🧠</span> মুখস্থ কৌশল</a>
+            <a href="#quiz-section"><span class="nav-cartoon-icon">❓</span> কুইজ</a>
+        </nav>
+
+        <!-- ==================== HERO ==================== -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge">📚 ইতিহাস শিক্ষা</span>
+                <h1 class="hero-title">দ্বৈত শাসন<br>(Diarchy / Dual Government)</h1>
+                <p class="hero-subtitle">"যে কাজ করবে তার হাতে ক্ষমতা নেই, আর যার হাতে ক্ষমতা আছে সে কোনো দায়িত্ব নেবে না।"</p>
+                <div class="hero-cartoon-row">
+                    <div class="cartoon-char">
+                        <div class="cartoon-head">
+                            <div class="cartoon-eyes"><div class="cartoon-eye"></div><div class="cartoon-eye"></div></div>
+                            <div class="cartoon-mouth"></div>
+                        </div>
+                        <div class="cartoon-body body-red"></div>
+                        <div class="cartoon-label">লর্ড ক্লাইভ</div>
+                    </div>
+                    <div class="cartoon-char">
+                        <div class="cartoon-head">
+                            <div class="cartoon-eyes"><div class="cartoon-eye"></div><div class="cartoon-eye"></div></div>
+                            <div class="cartoon-mouth" style="background:#ffcc80;"></div>
+                        </div>
+                        <div class="cartoon-body body-blue"></div>
+                        <div class="cartoon-label">নবাব</div>
+                    </div>
+                    <div class="cartoon-char">
+                        <div class="cartoon-head">
+                            <div class="cartoon-eyes"><div class="cartoon-eye"></div><div class="cartoon-eye"></div></div>
+                            <div class="cartoon-mouth" style="background:#ef9a9a; border-radius:10px;"></div>
+                        </div>
+                        <div class="cartoon-body body-green"></div>
+                        <div class="cartoon-label">ভারতীয় মন্ত্রী</div>
+                    </div>
+                </div>
+                <!-- 2D scene -->
+                <div class="cartoon-scene">
+                    <div class="cartoon-building">
+                        <div class="window" style="top:12px;left:14px;"></div>
+                        <div class="window" style="top:12px;right:14px;"></div>
+                        <div class="window" style="top:40px;left:14px;"></div>
+                        <div class="window" style="top:40px;right:14px;"></div>
+                    </div>
+                    <div class="cartoon-tree"></div>
+                    <div class="cartoon-building" style="background:#ef5350;border-color:#c62828;">
+                        <div class="window" style="top:12px;left:14px;background:#ffcdd2;"></div>
+                        <div class="window" style="top:40px;right:14px;background:#ffcdd2;"></div>
+                    </div>
+                    <div class="cartoon-tree"></div>
+                </div>
+                <a href="#clive" class="btn-pulse">🔍 বিস্তারিত পড়ুন</a>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION: LORD CLIVE 1765 ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title" id="clive">🎩 ১. লর্ড ক্লাইভের দ্বৈত শাসন (১৭৬৫)</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-accent accent-red"></div>
+                <h3><span class="year-badge">১৭৬৫</span> বক্সারের যুদ্ধের পর</h3>
+                <p><strong>প্রেক্ষাপট:</strong> ১৭৬৫ সালে বক্সারের যুদ্ধে জয়ের পর লর্ড ক্লাইভ বাংলার নবাবের কাছ থেকে <span style="color:#ffe66d;">দেওয়ানি</span> (রাজস্ব আদায়ের ক্ষমতা) লাভ করেন। এখান থেকেই দ্বৈত শাসনের জন্ম।</p>
+                <p style="margin-top:8px;"><strong>ক্ষমতা ভাগাভাগি:</strong></p>
+                <ul>
+                    <li><span style="color:#ff6b6b;">নবাবের দায়িত্ব (ক্ষমতাহীন):</span> আইনশৃঙ্খলা রক্ষা ও বিচার ব্যবস্থা — কিন্তু কোনো অর্থ বা প্রকৃত ক্ষমতা ছিল না।</li>
+                    <li><span style="color:#4ecdc4;">কোম্পানির দায়িত্ব (দায়িত্বহীন ক্ষমতা):</span> রাজস্ব বা ট্যাক্স আদায় — কিন্তু দেশের মানুষের কল্যাণের কোনো দায়িত্ব নিত না।</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-accent accent-teal"></div>
+                <h3>💀 ফলাফল ও দুর্ভিক্ষ</h3>
+                <p>এই ব্যবস্থার ফলে বাংলায় চরম বিশৃঙ্খলা দেখা দেয়। কোম্পানি কেবল টাকা লুটে ব্যস্ত ছিল, আর নবাব অর্থের অভাবে উন্নয়ন করতে পারছিলেন না।</p>
+                <p style="margin-top:10px;font-size:1.1rem;color:#ff6b6b;font-weight:700;">👉 চূড়ান্ত ফল: <span class="glow-text">১১৭৬ সালের ছিয়াত্তরের মন্বন্তর</span> (মর্মান্তিক দুর্ভিক্ষ) — লক্ষ লক্ষ মানুষ প্রাণ হারায়।</p>
+                <p style="color:#b0b0c8;font-style:italic;">এটাই ছিল ইতিহাসের অন্যতম বড় মানবিক বিপর্যয়, যেখানে শাসকদের উদাসীনতায় সাধারণ মানুষ দুর্ভিক্ষের শিকার হয়।</p>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <strong>১৭৬৪</strong> — বক্সারের যুদ্ধ। ইংরেজ ইস্ট ইন্ডিয়া কোম্পানির চূড়ান্ত বিজয়।
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <strong>১৭৬৫</strong> — লর্ড ক্লাইভ দেওয়ানি লাভ। দ্বৈত শাসনের সূচনা।
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot teal-dot"></div>
+                <div class="timeline-content">
+                    <strong>১১৭৬ (বাংলা সন)</strong> — ছিয়াত্তরের মন্বন্তর। বাংলায় ভয়াবহ দুর্ভিক্ষ।
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SECTION: 1919 ACT ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title" id="montagu">📜 ২. ১৯১৯ সালের ভারত শাসন আইনের দ্বৈত শাসন</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-accent accent-gold"></div>
+                <h3><span class="year-badge teal">১৯১৯</span> মন্টেগু-চেমসফোর্ড সংস্কার</h3>
+                <p>ব্রিটিশ সরকার ভারতীয় প্রদেশগুলোতে দ্বৈত শাসন চালু করে। এটি ছিল ভারতীয়দের স্বায়ত্তশাসনের দিকে এক ধাপ এগিয়ে নেওয়ার <strong>পরীক্ষামূলক</strong> ব্যবস্থা।</p>
+                <p style="margin-top:8px;"><strong>দুটি ভাগ:</strong></p>
+                <ul>
+                    <li><span style="color:#ff6b6b;">সংরক্ষিত বিষয় (Reserved):</span> পুলিশ, অর্থ, রাজস্ব, বিচার — <em>সরাসরি ব্রিটিশ গভর্নরের নিয়ন্ত্রণে।</em></li>
+                    <li><span style="color:#4ecdc4;">হস্তান্তরিত বিষয় (Transferred):</span> শিক্ষা, স্বাস্থ্য, কৃষি — <em>ভারতীয় মন্ত্রীদের হাতে, কিন্তু...</em></li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-accent accent-red"></div>
+                <h3>⚠️ এই ব্যবস্থার বড় সমস্যা</h3>
+                <p><strong>১. অর্থের অভাব:</strong> ভারতীয় মন্ত্রীদের হাতে শিক্ষা বা স্বাস্থ্যের দায়িত্ব থাকলেও সেই কাজ করার জন্য প্রয়োজনীয় <span style="color:#ffe66d;">টাকা ছিল গভর্নরের (সংরক্ষিত বিভাগের) হাতে।</span></p>
+                <p><strong>২. হস্তক্ষেপ:</strong> গভর্নর চাইলেই মন্ত্রীদের যেকোনো সিদ্ধান্তে বাধা দিতে পারতেন।</p>
+                <p style="color:#ff6b6b;font-weight:700;">ফলাফল: প্রশাসনিক ব্যর্থতা ও রাজনৈতিক অসন্তোষ।</p>
+            </div>
+        </div>
+
+        <!-- ==================== COMPARISON TABLE ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title" id="comparison">⚖️ একনজরে দ্বৈত শাসনের বৈশিষ্ট্য ও প্রভাব</h2>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>বৈশিষ্ট্য</th>
+                        <th>বিবরণ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>মূল ধারণা</strong></td>
+                        <td>শাসন বিভাগকে দুই ভাগে ভাগ করা — কিন্তু ক্ষমতা ও দায়িত্বের ভারসাম্যহীনতা।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>প্রবর্তক</strong></td>
+                        <td>বাংলায় <span class="highlight-cell">লর্ড ক্লাইভ (১৭৬৫)</span>, প্রদেশে <span class="highlight-cell">মন্টেগু-চেমসফোর্ড সংস্কার (১৯১৯)</span>।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>প্রধান ত্রুটি</strong></td>
+                        <td>দায়িত্ব ও ক্ষমতার মধ্যে ভারসাম্য না থাকা — <em>এক পক্ষের টাকা আছে কিন্তু দায়িত্ব নেই, অন্য পক্ষের দায়িত্ব আছে কিন্তু টাকা নেই।</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ফলাফল</strong></td>
+                        <td>বাংলায় <span style="color:#ff6b6b;">দুর্ভিক্ষ ও অর্থনৈতিক সংকট</span>; ১৯১৯-এর ক্ষেত্রে প্রশাসনিক ব্যর্থতা ও রাজনৈতিক অসন্তোষ।</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ঐতিহাসিক গুরুত্ব</strong></td>
+                        <td>দ্বৈত শাসন <span style="color:#ffe66d;">একটি ব্যর্থ ব্যবস্থা</span> হিসেবে পরিচিত — ক্ষমতার অসামঞ্জস্যের ক্লাসিক উদাহরণ।</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==================== MEMORY TRICK SECTION ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title" id="memory">🧠 মুখস্থ করার সহজ কৌশল</h2>
+        </div>
+        <div class="memory-box">
+            <span class="emoji-big">🧩</span>
+            <h4>মনে রাখার জাদুকরী বাক্য:</h4>
+            <p class="memory-phrase">"ক্লাইভ নবাবকে বানালো দারোয়ান, কোম্পানি লুটলো টাকার ভাণ্ডার!"</p>
+            <p style="color:var(--text2);margin-top:8px;">অর্থ: নবাবের হাতে দেওয়া হলো পাহারাদারের কাজ (আইনশৃঙ্খলা) কিন্তু বেতন নেই। কোম্পানি টাকা নিলো কিন্তু কিছুই করলো না।</p>
+            <hr style="border-color:var(--border);margin:16px 0;">
+            <p class="memory-phrase" style="font-size:1rem;">"১৯১৯-তে এলো ভাগ, গভর্নর রাখলো টাকার থলি, মন্ত্রী পেলো খালি কলসি!"</p>
+            <p style="color:var(--text2);">অর্থ: ১৯১৯-এ গভর্নর রাখলো অর্থ (সংরক্ষিত বিষয়), আর ভারতীয় মন্ত্রীরা পেলো দায়িত্ব কিন্তু অর্থহীন (হস্তান্তরিত বিষয়)।</p>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="flip-card-container" id="flipCard" onclick="document.getElementById('flipCardInner').classList.toggle('flipped')" tabindex="0" role="button" aria-label="Flip memory card">
+            <div class="flip-card-inner" id="flipCardInner">
+                <div class="flip-front">
+                    <span class="flip-icon">🤔</span>
+                    <h3 style="color:#fff;">কে কী পেয়েছিল?</h3>
+                    <p style="color:var(--text2);">ক্লিক করো উত্তর দেখতে!</p>
+                    <span class="flip-hint">👆 ট্যাপ করো / ক্লিক করো</span>
+                </div>
+                <div class="flip-back">
+                    <span class="flip-icon">💡</span>
+                    <h3 style="color:#ffe66d;">উত্তর:</h3>
+                    <p style="color:#fff;"><strong>নবাব/মন্ত্রী:</strong> দায়িত্ব কিন্তু টাকা নেই।<br><strong>কোম্পানি/গভর্নর:</strong> টাকা আছে কিন্তু দায়িত্ব নেই।</p>
+                    <span style="color:var(--accent2);font-weight:700;">এটাই দ্বৈত শাসনের ব্যর্থতার মূল!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== QUIZ SECTION ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title" id="quiz-section">❓ দ্রুত কুইজ — নিজেকে পরীক্ষা করো</h2>
+        </div>
+        <p style="text-align:center;color:var(--text2);">নিচের কার্ডগুলোতে ক্লিক করো — উত্তর প্রকাশ পাবে!</p>
+        <div class="quiz-strip">
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="১৭৬৫ সালে লর্ড ক্লাইভ।">🔴 দ্বৈত শাসন কে প্রথম প্রবর্তন করেন?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="ছিয়াত্তরের মন্বন্তর (১১৭৬)।">💀 ক্লাইভের দ্বৈত শাসনের চূড়ান্ত ফলাফল কী?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="মন্টেগু-চেমসফোর্ড সংস্কার।">📜 ১৯১৯ সালের দ্বৈত শাসন কী নামে পরিচিত?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="সংরক্ষিত বিষয় (Reserved) ও হস্তান্তরিত বিষয় (Transferred)।">⚖️ ১৯১৯-এ বিষয়গুলো কয় ভাগে ভাগ করা হয়?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="পুলিশ, অর্থ, রাজস্ব, বিচার — গভর্নরের হাতে।">🔐 সংরক্ষিত বিষয় কী কী ছিল?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="শিক্ষা, স্বাস্থ্য, কৃষি — ভারতীয় মন্ত্রীদের হাতে (কিন্তু অর্থহীন)।">📚 হস্তান্তরিত বিষয় কী কী ছিল?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="দায়িত্ব ও ক্ষমতার মধ্যে ভারসাম্য না থাকা।">❌ দ্বৈত শাসনের প্রধান ত্রুটি কী?</div>
+            <div class="quiz-chip" onclick="revealQuiz(this)" data-answer="'যে কাজ করবে তার হাতে ক্ষমতা নেই, যার ক্ষমতা আছে সে দায়িত্ব নেয় না।'">💬 দ্বৈত শাসনকে এক বাক্যে সংজ্ঞায়িত করো।</div>
+        </div>
+
+        <!-- ==================== EXTRA DETAILS (Self-added) ==================== -->
+        <div class="section-wrapper">
+            <h2 class="section-title">🏛️ বাড়তি জানা: দ্বৈত শাসনের পটভূমি ও বিশ্ব প্রেক্ষাপট</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-accent accent-gold"></div>
+                <h3>🌍 বিশ্বে Diarchy-র উদাহরণ</h3>
+                <p>"Diarchy" শব্দটি গ্রিক 'di' (দুই) ও 'arkhein' (শাসন) থেকে এসেছে। প্রাচীন স্পার্টা, রোমান কনসাল ব্যবস্থা এবং কিছু আধুনিক রাষ্ট্রেও দ্বৈত শাসনের পরীক্ষা চালানো হয়েছে। তবে ভারতের অভিজ্ঞতা ছিল সবচেয়ে নেতিবাচক।</p>
+            </div>
+            <div class="card">
+                <div class="card-accent accent-teal"></div>
+                <h3>🕰️ ১৭৭২: দ্বৈত শাসনের অবসান</h3>
+                <p>১৭৭২ সালে ওয়ারেন হেস্টিংস বাংলার দ্বৈত শাসন <strong>রদ</strong> করেন। কোম্পানি সরাসরি শাসনের দায়িত্ব নেয়। এর মাধ্যমেই বাংলায় ইংরেজ শাসনের ভিত আরও মজবুত হয়।</p>
+            </div>
+            <div class="card">
+                <div class="card-accent accent-red"></div>
+                <h3>🎯 কেন মনে রাখা জরুরি?</h3>
+                <p>দ্বৈত শাসন হলো <span style="color:#ffe66d;">ক্ষমতার ভারসাম্যহীনতার</span> একটি চিরায়ত উদাহরণ। এটি শেখায় যে, দায়িত্ব ও ক্ষমতা একে অপরের পরিপূরক — একটি ছাড়া অন্যটি অর্থহীন ও বিপজ্জনক।</p>
+            </div>
+        </div>
+
+        <!-- Final Memory Box -->
+        <div class="memory-box" style="border-color:var(--accent2);">
+            <span class="emoji-big">🌟</span>
+            <h4>চূড়ান্ত সারসংক্ষেপ (মুখস্থ সূত্র):</h4>
+            <p style="color:#fff;font-weight:700;">দ্বৈত শাসন = দুই ভাগে বিভক্ত শাসন, যেখানে ক্ষমতা ও দায়িত্ব কখনো এক জায়গায় ছিল না।</p>
+            <p style="color:var(--text2);">১৭৬৫ → ক্লাইভ → নবাব বনাম কোম্পানি → দুর্ভিক্ষ।<br>১৯১৯ → মন্টেগু-চেমসফোর্ড → গভর্নর বনাম মন্ত্রী → প্রশাসনিক ব্যর্থতা।</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>📖 <span>দ্বৈত শাসন (Diarchy)</span> — ইতিহাসের এক ব্যর্থ অধ্যায় | স্মরণ রেখো: <strong>ক্ষমতা ও দায়িত্ব একসাথে না থাকলে শাসন কখনো সফল হয় না।</strong></p>
+            <p style="margin-top:6px;">🎨 Cartoon + 2D/3D Design | সম্পূর্ণ তথ্যবহুল | মুখস্থ-বান্ধব ওয়েবসাইট</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ============ FLOATING PARTICLES GENERATOR ============
+        const particlesWrapper = document.getElementById('particlesWrapper');
+        const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#f9c74f', '#ff8a80', '#80cbc4', '#fff176'];
+        for (let i = 0; i < 45; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 8 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = (Math.random() * 18 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 15) + 's';
+            particlesWrapper.appendChild(particle);
+        }
+
+        // ============ QUIZ CHIP REVEAL ============
+        function revealQuiz(chip) {
+            if (chip.classList.contains('revealed')) {
+                chip.classList.remove('revealed');
+                chip.innerHTML = chip.getAttribute('data-original') || chip.innerHTML;
+            } else {
+                chip.setAttribute('data-original', chip.innerHTML);
+                chip.classList.add('revealed');
+                chip.innerHTML = '✅ ' + chip.getAttribute('data-answer');
+            }
+        }
+
+        // ============ SMOOTH SCROLL FOR NAV (fallback for older browsers) ============
+        document.querySelectorAll('.top-nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ============ FLIP CARD KEYBOARD SUPPORT ============
+        const flipCard = document.getElementById('flipCard');
+        flipCard.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                document.getElementById('flipCardInner').classList.toggle('flipped');
+            }
+        });
+
+        // ============ INTERSECTION OBSERVER for subtle entrance animations ============
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -30px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .memory-box, .timeline-content, .flip-card-container, .quiz-chip').forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        console.log('🌟 দ্বৈত শাসন (Diarchy) ওয়েবসাইট রেডি! মুখস্থ করার জন্য শুভকামনা।');
+        console.log('🧠 টিপ: ফ্লিপ কার্ডে ক্লিক করো, কুইজ চিপে ক্লিক করো — সবই ইন্টার‍্যাকটিভ!');
+    </script>
+</body>
+</html>
